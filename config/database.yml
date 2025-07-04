@@ -1,0 +1,24 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV['DATABASE_HOST'] || 'localhost' %>
+  username: <%= ENV['DATABASE_USERNAME'] || 'postgres' %>
+  password: <%= ENV['DATABASE_PASSWORD'] || '' %>
+
+development:
+  <<: *default
+  database: <%= ENV['DATABASE_NAME'] || 'saspazh_development' %>
+
+test:
+  <<: *default
+  database: saspazh_test
+
+production:
+  <<: *default
+  database: saspazh_production
+  username: saspazh
+  password: <%= ENV['SASPAZH_DATABASE_PASSWORD'] %>
+
+
+

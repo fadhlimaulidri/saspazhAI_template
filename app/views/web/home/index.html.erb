@@ -1,0 +1,34 @@
+<h1>Kirim Pesan WhatsApp</h1>
+
+<form id="wa-form">
+  <label>Nomor WhatsApp (tanpa +):</label><br>
+  <input type="text" id="phone" name="phone" required><br><br>
+
+  <label>Pesan:</label><br>
+  <textarea id="message" name="message" required></textarea><br><br>
+
+  <button type="submit">Kirim</button>
+</form>
+
+<div id="response" style="margin-top: 20px;"></div>
+
+<script>
+  document.getElementById("wa-form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const phone = document.getElementById("phone").value;
+    const message = document.getElementById("message").value;
+
+    const res = await fetch("/api/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+      },
+      body: JSON.stringify({ phone, message })
+    });
+
+    const result = await res.json();
+    document.getElementById("response").innerText = "Status: " + result.status;
+  });
+</script>
