@@ -7,8 +7,9 @@ default: &default
   password: <%= ENV['DATABASE_PASSWORD'] || '' %>
 
 development:
-  <<: *default
-  database: <%= ENV['DATABASE_NAME'] || 'saspazh_development' %>
+  primary:
+    <<: *default
+    database: saspazh_development
 
   cable:
     <<: *default
@@ -19,10 +20,11 @@ test:
   database: saspazh_test
 
 production:
-  <<: *default
-  database: saspazh_production
-  username: saspazh
-  password: <%= ENV['SASPAZH_DATABASE_PASSWORD'] %>
+  primary:
+    <<: *default
+    database: saspazh_production
+    username: saspazh
+    password: <%= ENV['SASPAZH_DATABASE_PASSWORD'] %>
 
   cable:
     <<: *default
