@@ -13,11 +13,24 @@ development:
 
   cable:
     <<: *default
-    database: saspazh_development_cable
+    database: saspazh_development
+
+  queue:
+    <<: *default
+    database: saspazh_development
 
 test:
-  <<: *default
-  database: saspazh_test
+  primary:
+    <<: *default
+    database: saspazh_test
+
+  cable:
+    <<: *default
+    database: saspazh_test
+
+  queue:
+    <<: *default
+    database: saspazh_test
 
 production:
   primary:
@@ -28,6 +41,12 @@ production:
 
   cable:
     <<: *default
-    database: saspazh_cable
+    database: saspazh_production
+    username: saspazh
+    password: <%= ENV['SASPAZH_DATABASE_PASSWORD'] %>
+
+  queue:
+    <<: *default
+    database: saspazh_production
     username: saspazh
     password: <%= ENV['SASPAZH_DATABASE_PASSWORD'] %>
