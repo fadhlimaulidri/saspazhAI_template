@@ -1,8 +1,7 @@
 module Web
-  module Home
-    class HomeController < ApplicationController
-      def index
-      end
+  class HomeController < ApplicationController
+    def index
+      # ...
     end
   end
 end
